@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pradip Lamsal — Generative AI for Work & Research</title>
+  <meta name="description" content="One‑page portfolio for the 8‑week 'Generative AI for Work & Research' course — projects, skills and weekly submissions." />
+  <style>
+    /* ---------- Base / Reset ---------- */
+    :root{
+      --bg: #0b0f1a;
+      --fg: #e7ecf5;
+      --muted: #a3acc2;
+      --card: rgba(255,255,255,0.06);
+      --glass: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.12);
+      --accent: #7bdcff;
+      --accent-2: #b07bff;
+      --accent-3: #66ffa6;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --maxw: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--fg); background: var(--bg); font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      overflow-x:hidden;
+    }
+
+    /* ---------- Animated Gradient Background ---------- */
+    .gradient-bg{
+      position: fixed; inset: -20vmax; z-index:-1; filter: blur(60px) saturate(140%);
+      background: radial-gradient(60vmax 60vmax at 15% 10%, #2f47ff33 0, transparent 60%),
+                  radial-gradient(60vmax 60vmax at 85% 15%, #ff3db533 0, transparent 60%),
+                  radial-gradient(60vmax 60vmax at 30% 90%, #00ffa833 0, transparent 60%),
+                  radial-gradient(60vmax 60vmax at 90% 80%, #7b9bff33 0, transparent 60%);
+      animation: float 18s ease-in-out infinite alternate;
+    }
+    @keyframes float{ 
+      0% { transform: translate3d(0,0,0) scale(1); }
+      100%{ transform: translate3d(2vmax,-2vmax,0) scale(1.04); }
+    }
+
+    /* ---------- Layout helpers ---------- */
+    .container{max-width:var(--maxw); margin-inline:auto; padding: clamp(18px, 2.5vw, 28px);}
+    section{scroll-margin-top: 90px;}
+
+    /* ---------- Navbar ---------- */
+    .nav{
+      position: sticky; top:0; z-index:50; backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(10,14,25,0.9), rgba(10,14,25,0.6));
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; gap: 12px;}
+    .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--fg);}
+    .brand-logo{inline-size:36px; block-size:36px; border-radius:50%; background:
+      conic-gradient(from 160deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+      box-shadow: var(--shadow);}
+    .brand h1{font-size: clamp(18px, 2.6vw, 22px); letter-spacing:.2px; margin:0; font-weight:700}
+    .nav a.link{color:var(--fg); opacity:.9; text-decoration:none; padding:.6rem .8rem; border-radius: 12px; border:1px solid transparent;}
+    .nav a.link:hover{border-color: var(--border); background: var(--card)}
+
+    /* ---------- Hero ---------- */
+    .hero{padding: clamp(38px, 7vw, 80px) 0; position:relative;}
+    .hero-wrap{display:grid; grid-template-columns: 1.2fr .8fr; gap: clamp(18px, 3vw, 42px); align-items:center}
+    @media (max-width: 900px){ .hero-wrap{grid-template-columns:1fr} }
+    .hero-card{background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border: 1px solid var(--border); border-radius: calc(var(--radius) + 6px); padding: clamp(18px, 2.5vw, 28px); box-shadow: var(--shadow)}
+    .kicker{color:var(--accent); font-weight:600; letter-spacing:.6px; text-transform:uppercase; font-size:12px}
+    .title{font-size: clamp(28px, 4.8vw, 48px); margin:.2rem 0 .6rem; line-height:1.1;}
+    .subtitle{color: var(--muted); font-size: clamp(15px, 1.6vw, 18px)}
+    .hero-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:.75rem 1rem; border-radius:14px; border:1px solid var(--border); background: linear-gradient(135deg, #111827, #0b1220); color:var(--fg); text-decoration:none; font-weight:600}
+    .btn:hover{background: linear-gradient(135deg, #0f172a, #0a1324); transform: translateY(-1px)}
+    .btn.accent{border-color: transparent; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#0b0f1a}
+
+    /* ---------- Section header ---------- */
+    .section{padding: clamp(36px, 6vw, 84px) 0;}
+    .section h2{font-size: clamp(22px, 3.6vw, 34px); margin:0 0 8px}
+    .section p.lead{color:var(--muted); margin:0 0 18px}
+
+    /* ---------- Cards / grids ---------- */
+    .grid{display:grid; gap: clamp(12px, 2.2vw, 20px)}
+    .grid.cols-3{grid-template-columns: repeat(3, 1fr)}
+    .grid.cols-2{grid-template-columns: repeat(2, 1fr)}
+    @media (max-width: 900px){ .grid.cols-3{grid-template-columns:1fr 1fr} }
+    @media (max-width: 640px){ .grid.cols-3,.grid.cols-2{grid-template-columns:1fr} }
+    .card{background: var(--card); border:1px solid var(--border); border-radius: var(--radius); padding: clamp(14px, 2vw, 18px)}
+    .card h3{margin:0 0 6px; font-size: 18px}
+    .card p{margin:.3rem 0; color: var(--muted)}
+    .badge{display:inline-block; padding:.2rem .55rem; border-radius:999px; border:1px solid var(--border); font-size:12px; color:var(--muted)}
+
+    /* ---------- Timeline ---------- */
+    .timeline{position:relative; margin:12px 0}
+    .timeline::before{content:""; position:absolute; inset:0 0 0 12px; width:2px; background:linear-gradient(var(--accent), transparent)}
+    .t-item{position:relative; padding-left:32px; margin:18px 0}
+    .t-item::marker{content:""}
+    .t-dot{position:absolute; left:6px; top:.45rem; inline-size:10px; block-size:10px; border-radius:50%; background:linear-gradient(var(--accent-2), var(--accent)); box-shadow:0 0 0 4px rgba(123,220,255,.1)}
+    .t-title{font-weight:700}
+    .t-meta{color:var(--muted); font-size: 14px}
+
+    /* ---------- Footer ---------- */
+    footer{padding: 36px 0; color: var(--muted); border-top:1px solid var(--border)}
+    .tiny{font-size:12px}
+
+    /* ---------- Fancy separators ---------- */
+    .fade-top{position: relative}
+    .fade-top::before{content:""; position:absolute; inset:-60px 0 auto 0; height:60px; background: linear-gradient(180deg, rgba(11,15,26,1), rgba(11,15,26,0));}
+
+    .pill{display:inline-flex; align-items:center; gap:10px; padding:.35rem .6rem; border:1px solid var(--border); border-radius:999px; background: var(--glass)}
+    .pill .dot{inline-size:8px; block-size:8px; border-radius:50%; background:linear-gradient(180deg, var(--accent), var(--accent-2))}
+
+    /* ---------- Links ---------- */
+    a.ghost{color:var(--muted); text-decoration:none; border-bottom:1px dashed var(--border)}
+    a.ghost:hover{color:var(--fg)}
+  </style>
+</head>
+<body>
+  <div class="gradient-bg" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Home">
+        <div class="brand-logo" aria-hidden="true"></div>
+        <h1>Pradip Lamsal — GenAI Portfolio</h1>
+      </a>
+      <div>
+        <a class="link" href="#about-me">About me</a>
+        <a class="link" href="#about-course">About the course</a>
+        <a class="link" href="#weekly">Weekly submissions</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" class="hero fade-top">
+    <div class="container hero-wrap">
+      <div class="hero-card">
+        <div class="kicker">Generative AI for Work & Research — 8‑week live cohort</div>
+        <h2 class="title">Designing practical, reliable AI workflows for public health and policy research</h2>
+        <p class="subtitle">PhD Candidate in Global Health (University of Geneva) and Department Head of Hospital Pharmacy & Social Medicine at Helping Hands Community Hospital, Nepal. I build AI‑assisted pipelines for literature synthesis, data analysis, and research communication to advance equitable access to medicines.</p>
+        <div class="hero-actions">
+          <a class="btn accent" href="#weekly">View weekly submissions</a>
+          <a class="btn" href="#about-course">Course overview</a>
+        </div>
+      </div>
+      <aside class="card" aria-label="Highlights">
+        <span class="badge">Focus Areas</span>
+        <ul class="timeline" role="list">
+          <li class="t-item">
+            <span class="t-dot" aria-hidden="true"></span>
+            <div class="t-title">Access to Diabetes Medicines in Nepal</div>
+            <div class="t-meta">Rights‑based UHC lens • Policy analysis • Nationwide availability & affordability survey</div>
+          </li>
+          <li class="t-item">
+            <span class="t-dot" aria-hidden="true"></span>
+            <div class="t-title">Pharmaceutical Governance & Supply Chains</div>
+            <div class="t-meta">Former Technical Advisor (USP/USAID PQM+) • Executive Board Member, Nepal Pharmacy Council</div>
+          </li>
+          <li class="t-item">
+            <span class="t-dot" aria-hidden="true"></span>
+            <div class="t-title">GenAI for Research Workflows</div>
+            <div class="t-meta">LLM‑assisted literature reviews, code‑interpreter analytics, reproducible reports, custom GPTs</div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ABOUT ME -->
+  <section id="about-me" class="section">
+    <div class="container">
+      <h2>About me</h2>
+      <p class="lead">Public health professional with 15+ years across pharmaceutical policy, regulatory systems, and service delivery in LMICs — now leveraging Generative AI to accelerate rigorous, transparent, and equitable research.</p>
+
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Current Roles</h3>
+          <ul>
+            <li>PhD Candidate in Global Health, University of Geneva</li>
+            <li>Department Head, Hospital Pharmacy & Social Medicine, Helping Hands Community Hospital</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Previous Leadership</h3>
+          <ul>
+            <li>Technical Advisor — Supply Chain Quality Assurance & Regulatory Systems (USP / USAID PQM+)</li>
+            <li>Executive Board Member — Nepal Pharmacy Council</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Expertise</h3>
+          <p>Access to medicines • Price regulation • Regulatory strengthening • RWE/HTA basics • Research automation • AI‑assisted writing & visualization</p>
+        </div>
+      </div>
+
+      <div class="grid cols-2" style="margin-top:16px">
+        <div class="card">
+          <h3>Education</h3>
+          <ul>
+            <li>PhD (Global Health) — University of Geneva</li>
+            <li>MSc — European Masters in Drug & Alcohol Studies (consortium)</li>
+            <li>MA — Conflict, Peace & Development Studies (Tribhuvan University)</li>
+            <li>B.Pharm — Pokhara University</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Selected Grants & Fellowships</h3>
+          <p>Belgian Government Scholarship (ITM Antwerp); ISPOR Travel Grant; SSPH+ Scholarship; UAE/Harvard Global Fellow; multiple conference bursaries.</p>
+        </div>
+      </div>
+
+      <p class="tiny" style="margin-top:10px">Note: Contact details intentionally omitted to reduce spam. References available upon request.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT THE COURSE -->
+  <section id="about-course" class="section">
+    <div class="container">
+      <h2>About the course</h2>
+      <p class="lead">An 8‑week live bootcamp focused on building reliable, no‑code AI workflows for research and professional communication. Includes weekly workshops, live help sessions, capstone coaching, lifetime tutorial access, and a shareable certificate.</p>
+
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Bootcamp Features</h3>
+          <ul>
+            <li>Weekly live workshops & help sessions</li>
+            <li>Private community & personalized feedback</li>
+            <li>Capstone coaching & final showcase</li>
+            <li>Lifetime access to tutorials</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Grading Rubric</h3>
+          <ul>
+            <li>Online quizzes — 15%</li>
+            <li>Workshop assignments — 35%</li>
+            <li>Attendance & participation — 10%</li>
+            <li>Final project — 40% (Pass ≥ 80%)</li>
+          </ul>
+          <span class="badge">Attend ≥ 5 workshops for full credit</span>
+        </div>
+        <div class="card">
+          <h3>Instructors & Mentors</h3>
+          <p>Faculty and instructors from the GRAPH Network & University of Geneva; mentors include experts in data science, epidemiology, and GenAI for research.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Module Overview</h3>
+        <div class="grid cols-3">
+          <div>
+            <p><strong>Module 1:</strong> LLM fundamentals; Markdown/LaTeX/HTML; simple research websites.</p>
+            <p><strong>Module 2:</strong> AI‑assisted data analysis & dashboards; automated reporting.</p>
+            <p><strong>Module 3:</strong> Literature search & text analytics; knowledge synthesis systems.</p>
+          </div>
+          <div>
+            <p><strong>Module 4:</strong> Custom GPTs & chatbots; RAG and knowledge integration.</p>
+            <p><strong>Module 5:</strong> Task automation & agentic workflows; browser control agents.</p>
+            <p><strong>Module 6:</strong> Communication & outreach; figures, videos, and visualization prompts.</p>
+          </div>
+          <div>
+            <p><strong>Module 7:</strong> Capstone project with peer feedback and a public showcase.</p>
+            <div class="pill" style="margin-top:6px"><span class="dot"></span> Guided, practical and job‑ready</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEEKLY SUBMISSIONS -->
+  <section id="weekly" class="section">
+    <div class="container">
+      <h2>My weekly submissions</h2>
+      <p class="lead">Placeholders for each week — links will be added as work is finalized. Each card will open to the corresponding artifact (notebooks, mini‑sites, PDFs, or videos).</p>
+
+      <div class="grid cols-3" id="weeks">
+        <!-- 8 weeks -->
+        <div class="card">
+          <h3>Week 1 — Foundations</h3>
+          <p>LLM mental models, prompting, and markdown outputs.</p>
+          <a class="ghost" href="#" aria-disabled="true">Add link</a>
+        </div>
+        <div class="card">
+          <h3>Week 2 — Data Assistant</h3>
+          <p>Interpreter workflows, reproducible analysis, auto‑reports.</p>
+          <a class="ghost" href="#">Add link</a>
+        </div>
+        <div class="card">
+          <h3>Week 3 — Text Analytics</h3>
+          <p>Literature pipelines, classification, and summarization.</p>
+          <a class="ghost" href="#">Add link</a>
+        </div>
+        <div class="card">
+          <h3>Week 4 — Custom GPTs</h3>
+          <p>Domain‑specific assistants and lightweight RAG.</p>
+          <a class="ghost" href="#">Add link</a>
+        </div>
+        <div class="card">
+          <h3>Week 5 — Automation</h3>
+          <p>Agents to orchestrate multi‑step tasks and monitoring.</p>
+          <a class="ghost" href="#">Add link</a>
+        </div>
+        <div class="card">
+          <h3>Week 6 — Communication</h3>
+          <p>AI‑designed figures, video abstracts, and posters.</p>
+          <a class="ghost" href="#">Add link</a>
+        </div>
+        <div class="card">
+          <h3>Week 7 — Capstone Build</h3>
+          <p>Peer feedback, iteration, and dry‑runs.</p>
+          <a class="ghost" href="#">Add link</a>
+        </div>
+        <div class="card">
+          <h3>Week 8 — Showcase</h3>
+          <p>Public presentation and final reflective write‑up.</p>
+          <a class="ghost" href="#">Add link</a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Planned Capstone</h3>
+        <p><strong>Title:</strong> "Transforming Access‑to‑Medicines Research with Generative AI: A Reproducible Policy Evidence Pipeline"</p>
+        <p><strong>Idea:</strong> Build an AI‑assisted pipeline to ingest policy docs, price lists, and survey data; auto‑classify themes; generate provincial dashboards and a living policy brief.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="fade-top">
+    <div class="container">
+      <p>© <span id="year"></span> Pradip Lamsal — Generative AI for Work & Research Portfolio.</p>
+      <p class="tiny">Built with semantic HTML, modern CSS, and a dash of vanilla JS. No frameworks. Contact info intentionally excluded to prevent spam.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Optional: smooth scroll for in‑page anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        if(id.length>1){ e.preventDefault(); document.querySelector(id).scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+  </script>
+</body>
+</html>
