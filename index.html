@@ -54,9 +54,8 @@
     }
     .nav-inner{display:flex; align-items:center; justify-content:space-between; gap: 12px;}
     .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--fg);}
-    .brand-logo{inline-size:36px; block-size:36px; border-radius:50%; background:
-      conic-gradient(from 160deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
-      box-shadow: var(--shadow);}
+    .brand-logo{inline-size:36px; block-size:36px; border-radius:50%; background: conic-gradient(from 160deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent)); box-shadow: var(--shadow)}
+    .brand-avatar{inline-size:36px; block-size:36px; border-radius:50%; object-fit:cover; box-shadow: var(--shadow); border:1px solid var(--border)}
     .brand h1{font-size: clamp(18px, 2.6vw, 22px); letter-spacing:.2px; margin:0; font-weight:700}
     .nav a.link{color:var(--fg); opacity:.9; text-decoration:none; padding:.6rem .8rem; border-radius: 12px; border:1px solid transparent;}
     .nav a.link:hover{border-color: var(--border); background: var(--card)}
@@ -122,7 +121,7 @@
   <nav class="nav">
     <div class="container nav-inner">
       <a class="brand" href="#top" aria-label="Home">
-        <div class="brand-logo" aria-hidden="true"></div>
+        <img class="brand-avatar" src="https://raw.githubusercontent.com/dplamsal-hue/graph.ai.portfolio/main/Headshot_pradip%20copy.jpg" alt="Portrait of Pradip Lamsal" />
         <h1>Pradip Lamsal — GenAI Portfolio</h1>
       </a>
       <div>
